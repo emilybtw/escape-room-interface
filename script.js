@@ -50,6 +50,9 @@ function triggerTimePenalty(secondsToSubtract) {
 
 function triggerGameOver() {
     timerElement.innerText = "SYSTEM LOCKED";
+    document.querySelectorAll('.danger-icon').forEach((icon) => {
+        icon.classList.add('hidden');
+    });
 }
 
 window.addEventListener('keydown', (event) => {

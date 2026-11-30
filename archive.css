@@ -276,9 +276,20 @@ h1 {
 }
 
 #final-override-card:not(.locked) {
-    border-color: rgba(255, 17, 17, 0.65) !important;
-    background: rgba(45, 5, 10, 0.35) !important;
-    box-shadow: 0 0 20px rgba(255, 17, 17, 0.25), inset 0 0 15px rgba(255, 17, 17, 0.15) !important;
+    border-color: #ff1111 !important;
+    background: rgba(45, 5, 10, 0.4) !important;
+    animation: reactorPulse 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes reactorPulse {
+    from {
+        box-shadow: 0 0 12px rgba(255, 17, 17, 0.25), inset 0 0 10px rgba(255, 17, 17, 0.15);
+        border-color: rgba(255, 17, 17, 0.55);
+    }
+    to {
+        box-shadow: 0 0 35px rgba(255, 17, 17, 0.8), inset 0 0 25px rgba(255, 17, 17, 0.45);
+        border-color: #ff1111;
+    }
 }
 
 #final-override-card .cyber-input {

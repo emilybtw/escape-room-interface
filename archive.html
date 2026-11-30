@@ -118,14 +118,15 @@
 
         function unlockEvidence(cardId) {
             const card = document.getElementById(cardId);
-            if (!card || !card.classList.contains('locked')) return;
+            if (!card) return;
+            card.classList.remove('locked', 'shake-error');
 
             const padlock = card.querySelector('.padlock-overlay');
             if (padlock) {
                 padlock.classList.add('unlocking');
                 setTimeout(() => {
                     padlock.remove();
-                    card.classLisr.remove('locked');
+                    card.classLisr.remove('locked', 'shake-error');
                 }, 1200);
             }
         }

@@ -274,3 +274,31 @@ h1 {
     opacity: 0.25;
     pointer-events:none;
 }
+
+#final-override-card:not(.locked) {
+    border-color: rgba(255, 17, 17, 0.65) !important;
+    background: rgba(45, 5, 10, 0.35) !important;
+    box-shadow: 0 0 20px rgba(255, 17, 17, 0.25), inset 0 0 15px rgba(255, 17, 17, 0.15) !important;
+}
+
+#final-override-card .cyber-input {
+    border-color: #ff1111 !important;
+    box-shadow: inset 0 0 6px rgba(255, 17, 17, 0.3) !important;
+}
+
+#final-override-card .cyber-input:focus {
+    box-shadow: 0 0 12px rgba(255, 17, 17, 0.7) !important;
+    border-color: #ffffff !important;
+}
+
+#final-override-card .cyber-btn {
+    background: rgba(255, 16, 16, 0.18) !important;
+    color: #ff1111 !important;
+    border-color: #ff1111 !important;
+}
+
+#final-override-card .cyber-btn:hover:not(:disabled) {
+    background: #ff1111 !important;
+    color: #ff1111 !important;
+    box-shadow: 0 0 18px #ff1111 !important;
+}

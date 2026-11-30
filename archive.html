@@ -152,8 +152,8 @@
             const input = document.getElementById('finalCode');
             const btn = document.getElementById('submitFinalCode');
 
-            finalCard.clasList.remove('locked');
-            input.disables = false;
+            finalCard.classList.remove('locked');
+            input.disabled = false;
             input.placeholder = "FINAL CODE...";
             btn.disabled = false;
 
@@ -168,7 +168,7 @@
             const enteredCode = inputBox.value.trim().toUpperCase();
 
             if (enteredCode === '4266') {
-                if (socket && socket.readtState === WebSocket.OPEN) {
+                if (socket && socket.readyState === WebSocket.OPEN) {
                     socket.send('GAME_WON');
                 }
                 inputBox.disabled = true;
@@ -201,7 +201,7 @@
                 padlock.classList.add('unlocking');
                 setTimeout(() => {
                     padlock.remove();
-                    card.classLisr.remove('locked', 'shake-error');
+                    card.classList.remove('locked', 'shake-error');
                 }, 1200);
             }
         }

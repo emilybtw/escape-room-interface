@@ -24,9 +24,9 @@
         </div>
 
         <div class="file-grid">
-            <div class="file-card" onclick="openFile('// SECURE LOG: QUARANTINE_BREACH', 'WARNING: Bio-containment assets broke isolation parameters at 0400 hours. Quarantine vectors confirmed traveling into ventilation grids.')">
+            <div class="file-card" onclick="handleCardClick('// SECURE LOG: QUARANTINE_BREACH', 'WARNING: Bio-containment assets broke isolation parameters at 0400 hours. Quarantine vectors confirmed traveling into ventilation grids.')">
                 <img src="File-Icon.png" class="file-icon" alt="File Asset">
-                <div class="file-name">Equipment Request File</div>
+                <div class="file-name">Door Logs</div>
             </div>
 
             <div id="evidence-2" class="file-card locked" onclick="handleCardClick(this, '....')">
@@ -37,10 +37,21 @@
                     <path d="M32 43v5" />
                 </svg>
                 <img src="File-Icon.png" class="file-icon" alt="File Asset">
+                <div class="file-name">Equipment Request</div>
+            </div>
+
+            <div id="evidence-3" class="file-card locked" onclick="handleCardClick(this, '...')">
+                <svg class="padlock-overlay" viewBox="0 0 64 64" fill="none" stroke="#ff9900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="shackle" d="M20 28V18a12 12 0 0 1 24 0v10" />
+                    <rect x="14" y="28" width="36" height="28" rx="4" fill="#05080e" />
+                    <circle cx="32" cy="40" r="3" fill="#ff9900" />
+                    <path d="M32 43v5" />
+                </svg>
+                <img src="File-Icon.png" class="file-icon" alt="File Asset">
                 <div class="file-name">Sketchbook</div>
             </div>
 
-            <div id="evidence-3" class="file-card locked" onclick="handCardClick(this, '...')">
+            <div id="evidence-4" class="file-card locked" onclick="handleCardClick(this, '...')">
                 <svg class="padlock-overlay" viewBox="0 0 64 64" fill="none" stroke="#ff9900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
                     <path class="shackle" d="M20 28V18a12 12 0 0 1 24 0v10" />
                     <rect x="14" y="28" width="36" height="28" rx="4" fill="#05080e" />
@@ -54,7 +65,7 @@
             <div class="input-card">
                 <img src="File-Icon.png" class="input-icon" alt="Console Asset" style="margin: 0; filter: drop-shadow(0 0 5px rgba(0, 255, 153, 0.5));">
                 <div style="color:#00ff99; font-weight: bold; font-size: 1rem; letter-spacing: 2px;">BYPASS TERMINAL</div>
-                <input type="text" id="overrideCole" class="cyber-input" placeholder="CODE..." maxlength="8">
+                <input type="text" id="overrideCode" class="cyber-input" placeholder="CODE..." maxlength="8" onkeypress="if(event.key === 'Enter') checkEnteredCode()">
                 <button class="cyber-btn" id="submitCode">EXECUTE KEY</button>
             </div>
         </div>
@@ -69,7 +80,18 @@
     
 
     <script>
-        const socket = new WebSocket('ws://127.0.0.1:8080');
+        let socket = null;
+        try {
+            socket = new WebSocket('ws://127.0.0.1:8080');
+        } catch (e) {
+            console.log("Running offline without Node server.");
+        }
+
+        function sendPenalty() {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                socket.send('TRIGGER_PENALTY');
+            }
+        }
 
         function handleCardClick(cardElement, title, text) {
             if (cardElement.classList.contains('locked')) {
@@ -91,9 +113,7 @@
         }
 
         function triggerSystemTrap() {
-            if (sockey.readyState === WebSocket.OPEN) {
-                socket.send('TRIGGER_PENALTY');
-            }
+            sendPenalty();
         }
 
         function unlockEvidence(cardId) {
@@ -101,33 +121,41 @@
             if (!card || !card.classList.contains('locked')) return;
 
             const padlock = card.querySelector('.padlock-overlay');
-            padlock-classList.add('unlocking');
-
-            setTimeout(() => {
-                padlock.remove();
-                card.classList.remove('locked');
-            }, 1200);
+            if (padlock) {
+                padlock.classList.add('unlocking');
+                setTimeout(() => {
+                    padlock.remove();
+                    card.classLisr.remove('locked');
+                }, 1200);
+            }
         }
 
-        document.getElementById('submitCode').addEventListener('click', () => {
-            const enteredCode = document.getElementById('overrideCode').value.trim().toUpperCase();
+        function checkEnteredCode() {
+            const inputBox = document.getElementById('overrideCode');
+            const enteredCode = inputBox.value.trim().toUpperCase();
 
-            if (enteredCode === '4632') {
+            if (enteredCode === '4532') {
                 unlockEvidence('evidence-2');
             }
-            else if (enteredCode === '1206') {
+            else if(enteredCode === '1206') {
                 unlockEvidence('evidence-3');
             }
-            else if (enteredCode === '8852') {
+            else if (enteredCode ==='8852') {
                 unlockEvidence('evidence-4');
             }
             else if (enteredCode !== '') {
-                if (socket.readyState === WebSocket.OPEN) {
-                    socket.send('TRIGGER_PENALTY');
-                }
+                sendPenalty();
             }
 
-            document.getElementById('overrideCode').value = '';
+            inputBox.value='';
+        }
+
+        document.getElementById('submitCode').addEventListener('click', checkEnteredCode);
+
+        document.getElementById('overrideCode').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                checkEnteredCode();
+            }
         });
     </script>
 </body>

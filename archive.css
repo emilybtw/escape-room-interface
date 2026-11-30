@@ -75,7 +75,7 @@ h1 {
 
 .file-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
 
@@ -258,3 +258,7 @@ h1 {
     margin-top: 25px;
 }
 .close-btn:hover { background: #00f0ff; color: #02060e; box-shadow: 0 0 20px #00f0ff; }
+
+.file-card * {
+    pointer-events: none;
+}

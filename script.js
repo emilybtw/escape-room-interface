@@ -26,7 +26,6 @@ function displayTime() {
 function triggerTimePenalty(secondsToSubtract) {
     glitchVideo.classList.remove('hidden');
     glitchVideo.play();
-    screenElement.classList.add('penalty-flash');
     warningText.classList.remove('hidden');
 
     let totalSubtracted = 0;
@@ -78,11 +77,11 @@ socket.onmessage = (event) => {
         timerElement.innerText = "ACCESS GRANTED";
         timerElement.style.fontSize = "10rem";
         timerElement.style.webkitTextStroke = "3px #00ff99";
-        timerElement.style.filter = "drop-shadow(0 0 10px #00ff99) drop-shadow(0 0 35px #00ff99)";
+        timerElement.style.filter = "drop-shadow(0 0 15px #00ff99) drop-shadow(0 0 40px #00ff99)";
 
         document.querySelector('.system-status').innerText = "SYSTEM SECURED";
-        document.querySelector('.system-status').style.color = "#00ff99";
-        document.querySelector('.system-status').style.textShadow = "0 0 10px #00ff99";
+        document.querySelector('system-status').style.color = "00ff99"
+        document.querySelector('.system-status').style.textShadow - "0 0 10px #00ff99"
 
         console.log("VICTORY ROUTINE: Game successfully locked out.");
     }

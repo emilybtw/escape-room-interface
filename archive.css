@@ -262,3 +262,15 @@ h1 {
 .file-card * {
     pointer-events: none;
 }
+
+.input-card.locked {
+    border-color: rgba(255, 153, 0, 0.45);
+    background: rgba(25, 18, 5, 0.45);
+}
+
+.input-card.locked .input-icon,
+.input-card.locked input,
+.unput-card.locked button {
+    opacity: 0.25;
+    pointer-events:none;
+}

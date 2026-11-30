@@ -62,6 +62,22 @@
                 <div class="file-name">Pending Investigation</div>
             </div>
 
+            <div id="final-override-card" class="input-card locked">
+                <svg class="padlock-overlay" viewBox="0 0 64 64" fill="none" stroke="#ff9900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="shackle" d="M20 28V18a12 12 0 0 1 24 0v10" />
+                    <rect x="14" y="28" width="36" height="28" rx="4" fill="#05080e" />
+                    <circle cx="32" cy="40" r="3" fill="#ff9900" />
+                    <path d="M32 43v5" />
+                </svg>
+                <svg class="input-icon" viewBox="0 0 64 64" fill="none" stroke="#00ff99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin: 0;">
+                    <circle cx="32" cy="32" r="24" />
+                    <path d="M32 18v14l10 6" />
+                </svg>
+                <div style="color: #00ff99; font-weight: bold; font-size: 1rem; letter-spacing: 2px;">REACTOR SHUTDOWN</div>
+                <input type="text" id="finalCode" class="syber-input" placeholder="LOCKED" maxlength="8" disabled onkeypress="if(event.key === 'Enter') checkFinalCode()">
+                <button type="button" id="submitFinalCode" class="cyber-btn" disabled onclick="checkFinalCode()">STOP TIMER</button>
+            </div>
+
             <div class="input-card">
                 <svg class="input-icon" viewBox="0 0 64 64" fill="none" stroke="#00ff99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin: 0; filter: drop-shadow(0 0 6px rgba(0, 255, 153, 0.6));">
                     <rect x="12" y="6" width="40" height="52" rx="5" fill="rgba(0, 255, 153, 0.08)" />
@@ -109,6 +125,8 @@
             }
         }
 
+        let finalBoxUnlocked = false;
+
         function handleCardClick(cardElement, title, text) {
             if (cardElement.classList.contains('locked')) {
                 cardElement.classList.remove('shake-error');
@@ -121,6 +139,47 @@
             document.getElementById('modalBody').innerText = text;
             document.getElementById('fileModal').style.display = 'block';
             document.getElementById('overlay').style.display = 'block';
+
+            if (cardElement.id === 'evidence-4' && !finalBoxUnlocked) {
+                finalBoxUnlocked = true;
+                unlockFinalOverride();
+            }
+        }
+
+        function unlockFinalOverride() {
+            const finalCard = document.getElementById('final-override-card');
+            const padlock = finalCard.querySelector('.padlock-overlay');
+            const input = document.getElementById('finalCode');
+            const btn = document.getElementById('submitFinalCode');
+
+            finalCard.clasList.remove('locked');
+            input.disables = false;
+            input.placeholder = "FINAL CODE...";
+            btn.disabled = false;
+
+            if (padlock) {
+                padlock.classList.add('unlocking');
+                setTimeout(() => padlock.remove(), 1200);
+            }
+        }
+
+        function checkFinalCode() {
+            const inputBox = document.getElementById('finalCode');
+            const enteredCode = inputBox.value.trim().toUpperCase();
+
+            if (enteredCode === '4266') {
+                if (socket && socket.readtState === WebSocket.OPEN) {
+                    socket.send('GAME_WON');
+                }
+                inputBox.disabled = true;
+                document.getElementById('submitFinalCode').disabled = 'true';
+                document.getElementById('submitFinalCode').innerText = "ROOM COMPLETE";
+            }
+            else if (enteredCode !== '') {
+                sendPenalty();
+            }
+
+            inputBox.value = '';
         }
 
         function closeModal() {

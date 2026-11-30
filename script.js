@@ -75,16 +75,17 @@ socket.onmessage = (event) => {
     else if (cleanMessage === 'GAME_WON') {
         clearInterval(countdown);
 
-        document.getElementById('bg-video').classList.add('hidden');
+        document.querySelectorAll('danger-icon').forEach((icon) => {
+            icon.classList.add('hidden');
+        });
 
-        timerElement.innerText = "ACCESS GRANTED";
-        timerElement.style.fontSize = "10rem";
         timerElement.style.webkitTextStroke = "3px #00ff99";
         timerElement.style.filter = "drop-shadow(0 0 15px #00ff99) drop-shadow(0 0 40px #00ff99)";
 
-        document.querySelector('.system-status').innerText = "SYSTEM SECURED";
-        document.querySelector('system-status').style.color = "00ff99"
-        document.querySelector('.system-status').style.textShadow - "0 0 10px #00ff99"
+        const statusText = document.querySelector('.system-status');
+        statusText.innerText = "SYSTEM STABILIZES // CREW SAFE";
+        statusText.style.color = "#00ff99";
+        statusText.style.textShadow = "0 0 10px #00ff99";
 
         console.log("VICTORY ROUTINE: Game successfully locked out.");
     }

@@ -24,7 +24,7 @@
         </div>
 
         <div class="file-grid">
-            <div class="file-card" onclick="handleCardClick('// SECURE LOG: QUARANTINE_BREACH', 'WARNING: Bio-containment assets broke isolation parameters at 0400 hours. Quarantine vectors confirmed traveling into ventilation grids.')">
+            <div class="file-card" onclick="handleCardClick(this, '// SECURE LOG: DOOR_LOGS', '', 'Evidence/Door-Logs-Final.png')">
                 <img src="Media/File-Icon.png" class="file-icon" alt="File Asset">
                 <div class="file-name">Door Logs</div>
             </div>
@@ -132,7 +132,7 @@
 
         let finalBoxUnlocked = false;
 
-        function handleCardClick(cardElement, title, text) {
+        function handleCardClick(cardElement, title, text, imagePath = '') {
             if (cardElement.classList.contains('locked')) {
                 cardElement.classList.remove('shake-error');
                 void cardElement.offsetWidth;

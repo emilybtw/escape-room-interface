@@ -321,15 +321,24 @@ h1 {
 }
 
 #modalImage {
-    max-width: 100%;
-    max-height: 65vh;
+    width: auto !important;
+    max-width: 95% !important;
+    max-height: 74vh !important;
     object-fit: contain;
-    margin: 10px auto 0 auto;
+    margin: 10px auto 15px auto;
     border-radius: 4px;
+    display: block;
 }
 
 .modal {
+    width: 82% !important;
+    max-width: 900px !important;
+    max-height: 92vh !important;
+    padding: 25px !important;
     text-align: center;
-    max-height: 88vh;
     overflow-y: auto;
+}
+
+#modalBody:empty {
+    display: none;
 }

@@ -124,6 +124,17 @@
             console.log("Running offline without Node server.");
         }
 
+        const keySound = new Audio('Audio/Digital-Beep.mp3');
+        keySound.volume - 0.5;
+
+        function playKeyBeep() {
+            keySound.currentTime = 0;
+            keySound.play().catch(() => {});
+        }
+
+        document.getElementById('overrideCode').addEventListener('keydown', playKeyBeep);
+        document.getElementById('finalCode').addEventListener('keydown', playKeyBeep);
+
         function sendPenalty() {
             if (socket && socket.readyState === WebSocket.OPEN) {
                 socket.send('TRIGGER_PENALTY');

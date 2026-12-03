@@ -4,6 +4,19 @@ const screenElement = document.getElementById('screen');
 const glitchVideo = document.getElementById('glitch-video');
 const warningText = document.getElementById('warning-text');
 
+const ambientAudio = new Audio('Audio/Spaceship-Ambience.mp3');
+ambientAudio.loop = true;
+ambientAudio.volume = 0.35;
+
+const alarmAudio = new Audio('Audio/Sci-fi-Alarm.mp3');
+alarmAudio.volume - 0.85;
+
+window.addEventListener('click', () => {
+    if (ambientAudio.paused && timeRemaining > 0) {
+        ambientAudio.play().catch(() => {});
+    }
+}, {once: true });
+
 const countdown = setInterval(() => {
     if (timeRemaining <= 0) {
         clearInterval(countdown);
@@ -24,6 +37,9 @@ function displayTime() {
 }
 
 function triggerTimePenalty(secondsToSubtract) {
+    alarmAudio.currentTime - 0;
+    alarmAudio.play().catch(() => {});
+    
     glitchVideo.classList.remove('hidden');
     glitchVideo.play();
     warningText.classList.remove('hidden');

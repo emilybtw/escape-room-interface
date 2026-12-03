@@ -37,7 +37,7 @@ function displayTime() {
 }
 
 function triggerTimePenalty(secondsToSubtract) {
-    alarmAudio.currentTime - 0;
+    alarmAudio.currentTime = 0;
     alarmAudio.play().catch(() => {});
 
     glitchVideo.classList.remove('hidden');

@@ -79,6 +79,12 @@ socket.onmessage = (event) => {
             icon.classList.add('hidden');
         });
 
+        const bgVideo = document.getElementById('bg-video');
+        if (bgVideo) {
+            bgVideo.pause();
+            bgVideo.classList.add('hidden');
+        }
+
         timerElement.style.webkitTextStroke = "3px #00ff99";
         timerElement.style.filter = "drop-shadow(0 0 15px #00ff99) drop-shadow(0 0 40px #00ff99)";
 

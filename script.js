@@ -75,7 +75,7 @@ socket.onmessage = (event) => {
     else if (cleanMessage === 'GAME_WON') {
         clearInterval(countdown);
 
-        document.querySelectorAll('danger-icon').forEach((icon) => {
+        document.querySelectorAll('.danger-icon').forEach((icon) => {
             icon.classList.add('hidden');
         });
 

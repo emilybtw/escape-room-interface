@@ -39,7 +39,7 @@ function displayTime() {
 function triggerTimePenalty(secondsToSubtract) {
     alarmAudio.currentTime - 0;
     alarmAudio.play().catch(() => {});
-    
+
     glitchVideo.classList.remove('hidden');
     glitchVideo.play();
     warningText.classList.remove('hidden');
@@ -61,6 +61,9 @@ function triggerTimePenalty(secondsToSubtract) {
         glitchVideo.currentTime = 0;
         screenElement.classList.remove('penalty-flash');
         warningText.classList.add('hidden');
+
+        alarmAudio.pause();
+        alarmAudio.currentTime = 0;
     }, 3000);
 }
 

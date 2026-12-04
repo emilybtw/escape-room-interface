@@ -119,9 +119,10 @@
     <script>
         let socket = null;
         try {
-            socket = new WebSocket('ws://127.0.0.1:8080');
+            const wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+            socket = new WebSocket(`${wsProtocol}//${window.location.host}`);
         } catch (e) {
-            console.log("Running offline without Node server.");
+            console.log("WebSocket connection error.");
         }
 
         const keySound = new Audio('Audio/Digital-Beep.mp3');

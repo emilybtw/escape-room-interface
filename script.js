@@ -80,7 +80,8 @@ window.addEventListener('keydown', (event) => {
     }
 });
 
-const socket = new WebSocket('ws://127.0.0.1:8080');
+const wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws:';
+const socket = new WebSocket(`${wsProtocol}//${window.location.host}`);
 
 socket.onopen = () => {
     console.log("Main Clock Screen successfully linked to the game network server!");
